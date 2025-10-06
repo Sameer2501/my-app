@@ -1,98 +1,218 @@
 import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import { Platform, StyleSheet,View ,Text, ScrollView} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import AntDesign from '@expo/vector-icons/AntDesign';
+import Feather from '@expo/vector-icons/Feather';
+import Entypo from '@expo/vector-icons/Entypo';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 
 export default function HomeScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+   <SafeAreaView style={indexStyles.container}>
+    <View style={indexStyles.navbar}>
+      <View>
+        <AntDesign name="bars" size={24} color="white" />
+      </View>
+      <Text style={indexStyles.text1}>
+        FurniBolt
+      </Text>
+      <View>
+        <Feather name="search" size={24} color="white" />
+      </View>
+      <View>
+        <Entypo name="shopping-cart" size={24} color="white" />
+      </View>
+    </View>
+    <ScrollView>
+    <Text style={indexStyles.text2}>
+      Perfect Furniture
+    </Text>
+    <Text style={indexStyles.text3}>
+      For Your Home
+    </Text>
+    <Image  style={indexStyles.image} source={require('../../assets/images/hero.webp')} />
+    <Text style={indexStyles.text4}>
+     Popular Categories
+    </Text>
+    <ScrollView horizontal={true}>
+      <View style={indexStyles.icon}>
+      <MaterialCommunityIcons name="sofa" size={44} 
+      color="white" />
+      </View>
+      <View style={indexStyles.icon}>
+      <MaterialCommunityIcons name="sofa" size={44} 
+      color="white" />
+      </View>
+      <View style={indexStyles.icon}>
+      <MaterialCommunityIcons name="sofa" size={44} 
+      color="white" />
+      </View>
+      <View style={indexStyles.icon}>
+      <MaterialCommunityIcons name="sofa" size={44} 
+      color="white" />
+      </View>
+      <View style={indexStyles.icon}>
+      <MaterialCommunityIcons name="sofa" size={44} 
+      color="white" />
+      </View>
+      <View style={indexStyles.icon}>
+      <MaterialCommunityIcons name="sofa" size={44} 
+      color="white" />
+      </View>
+    </ScrollView>
+    <Text style={indexStyles.text4}>
+      New Arrival
+    </Text>
+    <View style={indexStyles.box}>
+      <View style={indexStyles.box1}>
+        <Image style={indexStyles.image1} source={require('../../assets/images/hero.webp')} />
+        <Text style={indexStyles.inside} >
+          Two Seater Sofa Bed
+        </Text>
+        <View style={indexStyles.main}>
+          <Text style={indexStyles.inside} >
+         $ 80 
+        </Text>
+      <AntDesign name="plus-circle" size={20} color="white" style={indexStyles.i}/>
+        </View>
+        
+      </View>
+      <View style={indexStyles.box1}>
+        <Image style={indexStyles.image1} source={require('../../assets/images/hero.webp')} />
+        <Text style={indexStyles.inside} >
+          Two Seater Sofa Bed
+        </Text>
+        <View style={indexStyles.main}>
+          <Text style={indexStyles.inside} >
+         $ 80 
+        </Text>
+      <AntDesign name="plus-circle" size={20} color="white" style={indexStyles.i}/>
+        </View>
+      </View>
+    </View>
+    <View style={indexStyles.box}>
+      <View style={indexStyles.box1}>
+        <Image style={indexStyles.image1} source={require('../../assets/images/hero.webp')} />
+        <Text style={indexStyles.inside} >
+          Two Seater Sofa Bed
+        </Text>
+        <View style={indexStyles.main}>
+          <Text style={indexStyles.inside} >
+         $ 80 
+        </Text>
+      <AntDesign name="plus-circle" size={20} color="white" style={indexStyles.i}/>
+        </View>
+      </View>
+      <View style={indexStyles.box1}>
+        <Image style={indexStyles.image1} source={require('../../assets/images/hero.webp')} />
+        <Text style={indexStyles.inside} >
+          Two Seater Sofa Bed
+        </Text>
+        <View style={indexStyles.main}>
+          <Text style={indexStyles.inside} >
+         $ 80 
+        </Text>
+      <AntDesign name="plus-circle" size={20} color="white" style={indexStyles.i}/>
+        </View>
+      </View>
+    </View>
+    </ScrollView>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+   </SafeAreaView>
   );
 }
 
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+const indexStyles = StyleSheet.create({
+  container:{
+    flex:1,
+
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  text1:{
+    color:'blue',
+    fontSize:20,
+    fontWeight:'bold',
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
+  navbar:{
+    marginTop:20,
+    flexDirection:'row',
+    justifyContent:'space-between',
+    marginHorizontal:20
+  },
+  image:{
+    width:'100%',
+    height:400,
+    marginTop:50,
+  },
+  text2:{
+    fontSize:30,
+    fontWeight:'bold',
+    textAlign:'center',
+    marginTop:20,
+    color:'white',
+    position: 'absolute', 
+    top: 140,
     left: 0,
-    position: 'absolute',
+    right: 0,
+    zIndex: 1,
   },
+  text3:{
+    fontSize:30,
+    textAlign:'center',
+    color:'white',
+    position: 'absolute', 
+    top: 200,
+    left: 0,
+    right: 0,
+    zIndex: 1,
+},
+text4:{
+  fontSize:20,
+  fontWeight:'bold',
+  marginTop:20,
+  marginLeft:20,
+  color:'white',
+  marginHorizontal:40,
+  marginVertical:30,
+},
+icon:{
+  backgroundColor:'blue',
+  padding:10,
+  borderRadius:10,
+  marginHorizontal:20
+},
+box:{
+display:'flex',
+flexDirection:'row',
+gap:40,
+marginLeft:20,
+marginTop:40,
+
+},
+box1:{
+  height:250,
+  width:'43%',
+  backgroundColor:'blue',
+  borderRadius:10
+},
+image1:{
+  width:'95%',
+  height:'60%',
+  borderRadius:10,
+  marginTop:5,
+  marginHorizontal:'auto',
+},
+inside:{
+  color:'white',
+  marginTop:15,
+  marginLeft:9
+},
+main:{
+  display:'flex',
+  flexDirection:'row',
+  justifyContent:'space-between',
+  marginHorizontal:5
+},
+i:{
+  marginTop:10
+}
 });
